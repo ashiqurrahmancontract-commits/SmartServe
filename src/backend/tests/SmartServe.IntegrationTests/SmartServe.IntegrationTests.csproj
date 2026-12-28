@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <!--
+      The integration tests need ASP.NET Core's in-memory test host. The
+      package is referenced here rather than in the service projects so the
+      shipping binaries do not carry a test-only dependency.
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.1" />
+    <!--
+      AddDbContextCheck is what the services use for the readiness probe.
+      The StartupBehaviourTests rebuild the same probe, so the test project
+      needs the same extension method.
+    -->
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="8.0.11" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      xunit 2.5.3 targets netstandard1.1 for its assertion libraries, which
+      drags in NETStandard.Library 1.6.1 — and that in turn drags in
+      System.Net.Http 4.3.0 and System.Text.RegularExpressions 4.3.0, both of
+      which carry HIGH-severity advisories:
+
+        GHSA-7jgj-8wvc-jh57  System.Net.Http                (fixed in 4.3.4)
+        GHSA-cmhx-cq75-c4mj  System.Text.RegularExpressions  (fixed in 4.3.1)
+
+      On net8.0 the real assemblies come from the shared framework, so these
+      4.3.0 packages never reach the output — but they are still in the
+      restore graph, and the NuGet vulnerability audit reports them,
+      which would leave the security audit permanently red.
+
+      Pinning the patched versions here resolves the advisories without
+      touching what the tests actually run against. The `PrivateAssets` setting
+      keeps them out of anything downstream.
+    -->
+    <PackageReference Include="System.Net.Http" Version="4.3.4">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\AuthService\AuthService.csproj" />
+    <ProjectReference Include="..\..\InventoryService\InventoryService.csproj" />
+    <ProjectReference Include="..\..\ReportingService\ReportingService.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The StartupBehaviourTests build a real ASP.NET Core host in-process to
+      verify the fail-fast and degrade behaviour at startup. That needs the
+      ASP.NET Core shared framework, which a plain Microsoft.NET.Sdk test
+      project does not reference by default.
+    -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

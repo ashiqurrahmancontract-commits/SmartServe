@@ -1,0 +1,154 @@
+# ===========================================================================
+# SmartServe — repository-wide ignore rules
+# ===========================================================================
+#
+# This file covers the WHOLE repository. The frontend has its own
+# `.gitignore` for the Next.js-specific entries, and the rules here apply on
+# top of it everywhere else.
+#
+# The single most important rule in this file is the secrets one: no real
+# credential, connection string or signing key may ever enter source control
+# (FR-AUTH-2). The `.env.example` templates are explicitly re-included
+# because they contain placeholders only.
+
+# ---------------------------------------------------------------------------
+# Secrets and local configuration
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env.local
+
+# ASP.NET Core user-secrets are stored OUTSIDE the repository, but the
+# directory can be created inside a checkout by some tooling.
+secrets.json
+
+# ---------------------------------------------------------------------------
+# .NET build output
+# ---------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+arm64/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Cc]overage*/
+coverage/
+*.coverage
+*.coveragexml
+coverage.cobertura.xml
+coverage.opencover.xml
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ---------------------------------------------------------------------------
+# Node / Next.js
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------------------------------------------------------------------------
+# Database backups and dumps
+# ---------------------------------------------------------------------------
+# The backup helper writes logical dumps here. They contain the full contents
+# of the live databases — staff password hashes included — so they must never
+# be committed.
+backups/
+*.dump
+*.backup
+
+# A SQL dump is excluded by pattern too, because a dump dropped anywhere in
+# the tree carries the same data. The `backups/` rule above already covers
+# the normal location; this is the belt to that braces.
+*.sql.gz
+*.tar.gz
+
+# NOTE: plain `.sql` files are NOT excluded by pattern. A schema script that
+# a developer intends to commit would otherwise be excluded silently. The
+# two places a dump actually lands — `backups/` and the repository root — are
+# covered by the rules above and by the explicit ignore of `/mig.sql` below.
+
+# ---------------------------------------------------------------------------
+# Logs and diagnostics
+# ---------------------------------------------------------------------------
+*.log
+logs/
+.tmp-logs/
+tmp/
+temp/
+*.tmp
+
+# ---------------------------------------------------------------------------
+# Editor and OS files
+# ---------------------------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Local tooling scratch
+# ---------------------------------------------------------------------------
+# The discovery probe and the browser check script are developer scratch
+# tools. The probe's source is kept (it documents how the schema was
+# verified), but its build output is not.
+_DiscoveryProbe/bin/
+_DiscoveryProbe/obj/
+
+# The ad-hoc browser check script at the repository root.
+tmp-browser-check.js
+
+# Scratch files produced while inspecting the schema by hand.
+mig.sql
+
+# ---------------------------------------------------------------------------
+# Docker (not yet implemented — Phase 10)
+# ---------------------------------------------------------------------------
+# Dockerfiles and docker-compose files are deliberately NOT created until the
+# pre-Docker completion criteria pass. These entries are in place so that
+# local container state is ignored if a developer experiments with Docker
+# before then.
+docker-compose*.override.yml
+.docker-data/
+
+# ---------------------------------------------------------------------------
+# OS / editor swap and lock files
+# ---------------------------------------------------------------------------
+*.pid
+*.seed
+*.pid.lock
+*.orig
+package-lock.json.orig
+
+# ---------------------------------------------------------------------------
+# Keep the templates that document the expected configuration
+# ---------------------------------------------------------------------------
+!.env.example
+!*.env.example

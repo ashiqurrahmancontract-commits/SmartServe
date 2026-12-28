@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthService", "AuthService\AuthService.csproj", "{D8D1874A-2710-440D-BC1B-E6C8A57620BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryService", "InventoryService\InventoryService.csproj", "{E685FF12-C429-4C1A-98EE-638969A06091}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportingService", "ReportingService\ReportingService.csproj", "{5CD261BB-6368-414C-84AE-57EA1DA49364}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{42D1CF19-A4B4-4710-9CD1-160E07FB46AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartServe.UnitTests", "tests\SmartServe.UnitTests\SmartServe.UnitTests.csproj", "{7999DF9E-C39F-4926-82CD-5EBAFD700045}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartServe.IntegrationTests", "tests\SmartServe.IntegrationTests\SmartServe.IntegrationTests.csproj", "{7457A045-3803-4400-827C-C6DAD14907DC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{9460D910-8AF6-4026-949A-AE1BEF89E18D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartServe.DbMigrator", "tools\SmartServe.DbMigrator\SmartServe.DbMigrator.csproj", "{0F95328E-B9E8-4A41-9AD1-B29906789F7D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8D1874A-2710-440D-BC1B-E6C8A57620BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8D1874A-2710-440D-BC1B-E6C8A57620BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8D1874A-2710-440D-BC1B-E6C8A57620BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8D1874A-2710-440D-BC1B-E6C8A57620BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E685FF12-C429-4C1A-98EE-638969A06091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E685FF12-C429-4C1A-98EE-638969A06091}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E685FF12-C429-4C1A-98EE-638969A06091}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E685FF12-C429-4C1A-98EE-638969A06091}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CD261BB-6368-414C-84AE-57EA1DA49364}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CD261BB-6368-414C-84AE-57EA1DA49364}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CD261BB-6368-414C-84AE-57EA1DA49364}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CD261BB-6368-414C-84AE-57EA1DA49364}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7999DF9E-C39F-4926-82CD-5EBAFD700045}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7999DF9E-C39F-4926-82CD-5EBAFD700045}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7999DF9E-C39F-4926-82CD-5EBAFD700045}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7999DF9E-C39F-4926-82CD-5EBAFD700045}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7457A045-3803-4400-827C-C6DAD14907DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7457A045-3803-4400-827C-C6DAD14907DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7457A045-3803-4400-827C-C6DAD14907DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7457A045-3803-4400-827C-C6DAD14907DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F95328E-B9E8-4A41-9AD1-B29906789F7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F95328E-B9E8-4A41-9AD1-B29906789F7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F95328E-B9E8-4A41-9AD1-B29906789F7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F95328E-B9E8-4A41-9AD1-B29906789F7D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7999DF9E-C39F-4926-82CD-5EBAFD700045} = {42D1CF19-A4B4-4710-9CD1-160E07FB46AF}
+		{7457A045-3803-4400-827C-C6DAD14907DC} = {42D1CF19-A4B4-4710-9CD1-160E07FB46AF}
+		{0F95328E-B9E8-4A41-9AD1-B29906789F7D} = {9460D910-8AF6-4026-949A-AE1BEF89E18D}
+	EndGlobalSection
+EndGlobal

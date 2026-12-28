@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>41aa939a-579a-4b29-ac60-9e78073db762</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exact versions, matching InventoryService. Wildcards (8.0.*) can resolve
+         to different builds on a machine with network access, which makes an
+         offline restore non-reproducible. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.32" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.32" />
+    <!--
+      Microsoft.EntityFrameworkCore.Design is a DESIGN-TIME tool package: it is
+      needed by `dotnet ef` and by nothing the service runs.
+
+      `PrivateAssets="all"` stops it flowing to downstream PACKAGES, but a
+      ProjectReference still carries it — which is how its Roslyn baggage
+      (Microsoft.CodeAnalysis.*, Mono.TextTemplating, NETStandard.Library
+      1.6.1) reached the test projects. NETStandard.Library 1.6.1 drags in
+      System.Net.Http 4.3.0 and System.Text.RegularExpressions 4.3.0, both of
+      which carry HIGH-severity advisories.
+
+      `ExcludeAssets="runtime"` completes the picture: the design-time
+      package contributes its build and analyzer assets to the project that
+      declares it, but contributes NOTHING to the runtime assets of anything
+      that references it. The services themselves never load it at run time.
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.32">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>

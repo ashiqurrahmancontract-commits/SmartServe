@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Production migration runner for SmartServe.
+
+    This is a SEPARATE, EXPLICIT step. The services never migrate their own
+    schema on startup in Production. A container that silently mutates the
+    schema on boot is a container that can take the database down when it
+    starts.
+
+    The tool is a plain console application so it can be run as a one-shot
+    job (a Kubernetes Job, a CI step, or a throwaway container) BEFORE the
+    services are deployed, or as part of a controlled release. It works in
+    any environment. There is no Development-only condition anywhere in it.
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SmartServe.DbMigrator</RootNamespace>
+    <AssemblyName>SmartServe.DbMigrator</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.32" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="8.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Referenced for the DbContext types and their migrations. -->
+    <ProjectReference Include="..\..\AuthService\AuthService.csproj" />
+    <ProjectReference Include="..\..\InventoryService\InventoryService.csproj" />
+  </ItemGroup>
+
+</Project>

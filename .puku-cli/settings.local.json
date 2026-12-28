@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /tmp)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3001/login)",
+      "Bash(curl -s http://localhost:3001/login)",
+      "Bash(curl -s http://localhost:3001/dashboard)",
+      "Bash(ls \"C:\\\\SmartServe\\\\src\\\\frontend\\\\src\\\\app\\\\\\(app\\)\")",
+      "Bash(rm -f tsconfig.tsbuildinfo .next/types/*.tsbuildinfo)",
+      "Bash(npx tsc:*)",
+      "Bash(dotnet build:*)",
+      "Bash(sed -n '20,32p' AuthService/Migrations/20240101000000_InitialAuth.cs)",
+      "Bash(sed -n '12,24p' InventoryService/Migrations/20240101000000_InitialInventory.cs)",
+      "Read(//tmp/**)",
+      "Bash(sed -i 's/mig.GetAppliedMigrations\\(\\)/ctx.Database.GetAppliedMigrations\\(\\)/g' Program.cs)",
+      "Bash(dotnet run:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

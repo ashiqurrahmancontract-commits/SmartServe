@@ -1,0 +1,1217 @@
+@import "tailwindcss";
+
+/* ==================================================================
+   SmartServe design tokens
+   ------------------------------------------------------------------
+   The palette is a deliberate, restrained identity: a deep teal brand
+   (the "SmartServe teal") over a cool neutral ramp, with four
+   semantic ramps for state. Everything here is expressed in OKLCH so
+   that a hue shift never changes perceived lightness.
+
+   Two themes share ONE token vocabulary. The light values live in
+   `:root`; the dark values are applied under `[data-theme="dark"]`.
+   Because both themes redefine the same variable names, every
+   component class written once works in both modes — no
+   `dark:` variant soup, no duplicated component trees.
+
+   Tablet-first. Touch targets >= 44px (NFR-A11Y-3). WCAG 2.1 AA
+   contrast for text on surfaces (FE-4 / NFR-A11Y-1).
+   ================================================================== */
+
+@theme {
+  /* ---- Neutral ramp: cool slate, tuned for long kitchen shifts ---- */
+  --color-canvas: oklch(98.4% 0.003 247);
+  --color-surface: oklch(100% 0 0);
+  --color-surface-muted: oklch(97% 0.004 247);
+  --color-surface-sunken: oklch(94.8% 0.006 247);
+  --color-surface-raised: oklch(100% 0 0);
+
+  --color-line: oklch(92.2% 0.008 247);
+  --color-line-strong: oklch(86.5% 0.011 247);
+
+  --color-ink: oklch(23.5% 0.022 258);
+  --color-ink-soft: oklch(43.5% 0.019 258);
+  --color-ink-muted: oklch(56.5% 0.016 258);
+  --color-ink-faint: oklch(66% 0.014 258);
+  --color-ink-inverse: oklch(98.4% 0.003 247);
+
+  /* ---- Brand: the SmartServe teal ------------------------------- */
+  --color-brand-50: oklch(96.6% 0.017 195);
+  --color-brand-100: oklch(92.9% 0.035 196);
+  --color-brand-200: oklch(86.4% 0.062 197);
+  --color-brand-300: oklch(76.6% 0.086 198);
+  --color-brand-400: oklch(65.4% 0.098 200);
+  --color-brand-500: oklch(56.2% 0.096 201);
+  --color-brand-600: oklch(47.6% 0.086 202);
+  --color-brand-700: oklch(39.8% 0.071 203);
+  --color-brand-800: oklch(33.2% 0.056 204);
+  --color-brand-900: oklch(28.1% 0.045 205);
+  --color-brand-950: oklch(19.4% 0.035 206);
+
+  /* ---- Semantic -------------------------------------------------- */
+  --color-success-50: oklch(96.8% 0.021 158);
+  --color-success-100: oklch(93.6% 0.045 158);
+  --color-success-200: oklch(88.5% 0.075 158);
+  --color-success-500: oklch(58.5% 0.128 158);
+  --color-success-600: oklch(48.6% 0.111 158);
+  --color-success-700: oklch(40.2% 0.092 158);
+  --color-success-800: oklch(33.4% 0.072 158);
+
+  --color-warning-50: oklch(97.6% 0.033 92);
+  --color-warning-100: oklch(94.7% 0.066 92);
+  --color-warning-200: oklch(89.5% 0.1 84);
+  --color-warning-500: oklch(70.4% 0.148 68);
+  --color-warning-600: oklch(59.6% 0.135 62);
+  --color-warning-700: oklch(48.9% 0.113 55);
+  --color-warning-800: oklch(40.2% 0.091 50);
+
+  --color-danger-50: oklch(96.9% 0.019 22);
+  --color-danger-100: oklch(93.6% 0.041 22);
+  --color-danger-200: oklch(88% 0.07 23);
+  --color-danger-500: oklch(58.4% 0.208 27);
+  --color-danger-600: oklch(50.5% 0.194 27);
+  --color-danger-700: oklch(43.3% 0.163 27);
+  --color-danger-800: oklch(37.2% 0.129 27);
+
+  --color-info-50: oklch(97.1% 0.017 254);
+  --color-info-100: oklch(93.6% 0.037 254);
+  --color-info-200: oklch(88% 0.06 254);
+  --color-info-500: oklch(57.7% 0.171 258);
+  --color-info-600: oklch(48.8% 0.163 258);
+  --color-info-700: oklch(41.2% 0.144 258);
+  --color-info-800: oklch(35.4% 0.116 258);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, monospace;
+
+  --radius-card: 0.875rem;
+  --radius-panel: 1rem;
+
+  --shadow-card: 0 1px 2px 0 oklch(24.5% 0.021 258 / 0.05),
+    0 1px 3px 0 oklch(24.5% 0.021 258 / 0.06);
+  --shadow-raised: 0 4px 6px -1px oklch(24.5% 0.021 258 / 0.07),
+    0 2px 4px -2px oklch(24.5% 0.021 258 / 0.06);
+  --shadow-overlay: 0 10px 15px -3px oklch(24.5% 0.021 258 / 0.1),
+    0 4px 6px -4px oklch(24.5% 0.021 258 / 0.08);
+  --shadow-pop: 0 20px 25px -5px oklch(24.5% 0.021 258 / 0.14),
+    0 8px 10px -6px oklch(24.5% 0.021 258 / 0.1);
+  --shadow-brand: 0 6px 16px -6px oklch(39.8% 0.071 203 / 0.45);
+
+  /* ---- Elevation scale ------------------------------------------
+     A single, ordered ramp so every surface in the app sits at a
+     known height. `card` is the resting plane; `raised` is a lifted
+     interactive plane; `overlay` and `pop` are transient layers
+     (menus, dialogs) that float above everything.
+
+     These are deliberately tighter and cooler than the previous
+     ad-hoc values: the old `pop` shadow was wide and warm, which
+     made a small dropdown read as a heavy slab. The new ramp keeps
+     the halo tight and the spread wide, which reads as elevation
+     rather than as blur. */
+  --elevation-1: 0 1px 2px 0 oklch(24.5% 0.021 258 / 0.04),
+    0 1px 3px 0 oklch(24.5% 0.021 258 / 0.05);
+  --elevation-2: 0 2px 4px -1px oklch(24.5% 0.021 258 / 0.05),
+    0 4px 8px -2px oklch(24.5% 0.021 258 / 0.05);
+  --elevation-3: 0 4px 8px -2px oklch(24.5% 0.021 258 / 0.06),
+    0 10px 20px -4px oklch(24.5% 0.021 258 / 0.07);
+  --elevation-4: 0 8px 16px -4px oklch(24.5% 0.021 258 / 0.08),
+    0 20px 36px -8px oklch(24.5% 0.021 258 / 0.1);
+
+  /* ---- Motion ---------------------------------------------------
+     Three named durations and two easings. Named rather than literal
+     so a transition can never drift from its siblings: everything
+     that enters uses `--ease-out`, everything that exits uses
+     `--ease-in`, and state changes use `--ease-standard`. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+
+  /* ---- Spacing rhythm -------------------------------------------
+     A 4px base scale, exposed as tokens so the few places that need
+     an exact rhythm (page gutters, section gaps) all agree. */
+  --space-gutter: 1.25rem;
+  --space-section: 1.5rem;
+}
+
+/* ==================================================================
+   Theme switch
+   ------------------------------------------------------------------
+   The dark theme re-declares the SAME token names with dark values.
+   Components therefore need no dark: variants at all.
+   ================================================================== */
+
+@theme {
+  /* Dark theme — applied by [data-theme="dark"] below. Declared here
+     as well so Tailwind's `dark:` variant helpers still resolve. */
+  --color-dark-canvas: oklch(17.5% 0.012 258);
+  --color-dark-surface: oklch(21% 0.014 258);
+  --color-dark-surface-muted: oklch(24.5% 0.015 258);
+  --color-dark-surface-sunken: oklch(28% 0.016 258);
+  --color-dark-line: oklch(31% 0.016 258);
+  --color-dark-line-strong: oklch(38% 0.018 258);
+  --color-dark-ink: oklch(96% 0.004 247);
+  --color-dark-ink-soft: oklch(84% 0.008 250);
+  --color-dark-ink-muted: oklch(70% 0.012 252);
+}
+
+:root {
+  --app-canvas: var(--color-canvas);
+  --app-surface: var(--color-surface);
+  --app-surface-muted: var(--color-surface-muted);
+  --app-surface-sunken: var(--color-surface-sunken);
+  --app-surface-raised: var(--color-surface-raised);
+  --app-line: var(--color-line);
+  --app-line-strong: var(--color-line-strong);
+  --app-ink: var(--color-ink);
+  --app-ink-soft: var(--color-ink-soft);
+  --app-ink-muted: var(--color-ink-muted);
+  --app-ink-faint: var(--color-ink-faint);
+  --app-ink-inverse: var(--color-ink-inverse);
+  --app-shadow-card: var(--shadow-card);
+  --app-shadow-raised: var(--shadow-raised);
+  --app-shadow-overlay: var(--shadow-overlay);
+  --app-shadow-pop: var(--shadow-pop);
+  --app-shadow-elev-1: var(--elevation-1);
+  --app-shadow-elev-2: var(--elevation-2);
+  --app-shadow-elev-3: var(--elevation-3);
+  --app-shadow-elev-4: var(--elevation-4);
+  --app-scrim: oklch(23.5% 0.022 258 / 0.45);
+  --app-header-bg: oklch(100% 0 0 / 0.82);
+  --app-sidebar-bg: var(--color-surface);
+  --app-skeleton-sheen: oklch(100% 0 0);
+  --app-focus: var(--color-brand-600);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --app-canvas: var(--color-dark-canvas);
+  --app-surface: var(--color-dark-surface);
+  --app-surface-muted: var(--color-dark-surface-muted);
+  --app-surface-sunken: var(--color-dark-surface-sunken);
+  --app-surface-raised: oklch(23.5% 0.015 258);
+  --app-line: var(--color-dark-line);
+  --app-line-strong: var(--color-dark-line-strong);
+  --app-ink: var(--color-dark-ink);
+  --app-ink-soft: var(--color-dark-ink-soft);
+  --app-ink-muted: var(--color-dark-ink-muted);
+  --app-ink-faint: oklch(60% 0.012 252);
+  --app-ink-inverse: oklch(17.5% 0.012 258);
+  --app-shadow-card: 0 1px 2px 0 oklch(0% 0 0 / 0.32),
+    0 1px 3px 0 oklch(0% 0 0 / 0.28);
+  --app-shadow-raised: 0 4px 8px -2px oklch(0% 0 0 / 0.4);
+  --app-shadow-overlay: 0 12px 20px -6px oklch(0% 0 0 / 0.55);
+  --app-shadow-pop: 0 24px 32px -8px oklch(0% 0 0 / 0.6);
+  --app-shadow-elev-1: 0 1px 2px 0 oklch(0% 0 0 / 0.28);
+  --app-shadow-elev-2: 0 2px 4px -1px oklch(0% 0 0 / 0.32),
+    0 4px 8px -2px oklch(0% 0 0 / 0.28);
+  --app-shadow-elev-3: 0 4px 8px -2px oklch(0% 0 0 / 0.36),
+    0 10px 20px -4px oklch(0% 0 0 / 0.34);
+  --app-shadow-elev-4: 0 8px 16px -4px oklch(0% 0 0 / 0.42),
+    0 20px 36px -8px oklch(0% 0 0 / 0.44);
+  --app-scrim: oklch(8% 0.01 258 / 0.62);
+  --app-header-bg: oklch(21% 0.014 258 / 0.8);
+  --app-sidebar-bg: oklch(19% 0.013 258);
+  --app-skeleton-sheen: oklch(31% 0.016 258);
+  --app-focus: var(--color-brand-300);
+  color-scheme: dark;
+
+  /* ------------------------------------------------------------------
+     Semantic tint re-mapping.
+     ------------------------------------------------------------------
+     The pastel `-50` / `-100` steps are near-white on a light surface but
+     glare on a dark one, and the `-700` / `-800` text steps that sit on
+     them are too dark to read. Rather than adding `dark:` variants to
+     every call site, the SAME token names are re-pointed here at dark
+     translucent tints with light text. Because Tailwind v4 compiles
+     `bg-danger-50` to `var(--color-danger-50)`, one redefinition themes
+     every usage across the app at once — which is the promise of the
+     single-vocabulary token system.
+     ------------------------------------------------------------------ */
+  --color-success-50: oklch(26% 0.032 158);
+  --color-success-100: oklch(31% 0.05 158);
+  --color-success-200: oklch(37% 0.07 158);
+  --color-success-600: oklch(72% 0.135 158);
+  --color-success-700: oklch(82% 0.13 158);
+  --color-success-800: oklch(89% 0.105 158);
+
+  --color-warning-50: oklch(27% 0.035 84);
+  --color-warning-100: oklch(32% 0.055 84);
+  --color-warning-200: oklch(38% 0.075 84);
+  --color-warning-600: oklch(78% 0.14 74);
+  --color-warning-700: oklch(86% 0.125 80);
+  --color-warning-800: oklch(91% 0.095 85);
+
+  --color-danger-50: oklch(27% 0.055 22);
+  --color-danger-100: oklch(32% 0.075 22);
+  --color-danger-200: oklch(38% 0.1 23);
+  --color-danger-600: oklch(70% 0.18 27);
+  --color-danger-700: oklch(80% 0.15 27);
+  --color-danger-800: oklch(88% 0.105 27);
+
+  --color-info-50: oklch(27% 0.04 258);
+  --color-info-100: oklch(32% 0.06 258);
+  --color-info-200: oklch(38% 0.085 258);
+  --color-info-600: oklch(70% 0.15 258);
+  --color-info-700: oklch(80% 0.135 258);
+  --color-info-800: oklch(88% 0.095 258);
+
+  /* Brand tints take the same treatment so the active nav item, brand
+     pills and tinted icon chips read correctly on a dark surface.
+
+     NOTE: `--color-brand-100` and `--color-brand-200` are deliberately NOT
+     re-mapped. They are used as light text on the deep `bg-brand-900`
+     panel on the sign-in screen, so flipping them to dark values would
+     make that copy unreadable. The few places that need a dark brand
+     TINT use `--color-brand-50` (re-mapped above) instead. */
+  --color-brand-50: oklch(24% 0.045 205);
+  --color-brand-300: oklch(55% 0.09 199);
+  --color-brand-600: oklch(72% 0.1 200);
+  --color-brand-700: oklch(80% 0.085 199);
+  --color-brand-800: oklch(88% 0.06 198);
+  --color-brand-900: oklch(22% 0.04 205);
+  --color-brand-950: oklch(17% 0.03 206);
+}
+
+/* ==================================================================
+   Base
+   ================================================================== */
+
+* {
+  border-color: var(--app-line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--app-canvas);
+  color: var(--app-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Visible, high-contrast focus ring on every interactive element (NFR-A11Y-2) */
+:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* Numeric columns line up in tables and stat tiles */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-brand-950);
+}
+
+[data-theme="dark"] ::selection {
+  background-color: var(--color-brand-800);
+  color: var(--color-brand-50);
+}
+
+/* ==================================================================
+   Scrollbars — slim, unobtrusive, still grabbable on touch
+   ================================================================== */
+
+@supports (scrollbar-width: thin) {
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-line-strong) transparent;
+  }
+}
+
+.scroll-slim::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb {
+  background-color: var(--app-line-strong);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background-color: var(--app-ink-muted);
+}
+
+/* ==================================================================
+   Motion — respect reduced-motion preferences
+   ================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================================================================
+   Reusable component classes
+   ------------------------------------------------------------------
+   These are the shared surfaces that used to be repeated as long
+   literal class strings in a dozen view files. Standardising them
+   here is what makes the app look like one product rather than
+   twelve pages that happen to share a palette.
+   ================================================================== */
+
+@layer components {
+  /* ---- Surfaces ------------------------------------------------ */
+  .card {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--app-shadow-card);
+  }
+
+  .card-inset {
+    background-color: var(--app-surface-muted);
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius-card);
+  }
+
+  /* A panel that floats above the canvas — the standard container for
+     a section of a screen. It carries a slightly stronger edge than
+     `.card` so a grid of panels reads as distinct objects rather than
+     as one continuous sheet. */
+  .panel {
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--app-shadow-elev-1);
+  }
+
+  /* The header strip of a panel: a quiet, sticky-free title band. */
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--app-line);
+    background-color: var(--app-surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .panel-body {
+    padding: 1.25rem;
+  }
+
+  /* A horizontal rule that carries a label — used to separate major
+     regions of a long screen without a heavy heading. */
+  .rule-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--app-ink-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rule-label::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background-color: var(--app-line);
+  }
+
+  /* ---- Typography helpers -------------------------------------- */
+  .text-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--app-ink-muted);
+  }
+
+  .text-secondary {
+    color: var(--app-ink-soft);
+  }
+
+  .text-tertiary {
+    color: var(--app-ink-muted);
+  }
+
+  /* ---- Data tables ---------------------------------------------
+     One definition for every table in the app: a quiet, sticky
+     header, generous horizontal padding, hairline row dividers,
+     and a hover wash that does not fight the brand colour. */
+  .data-table {
+    width: 100%;
+    text-align: left;
+    font-size: 0.875rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--app-surface-muted);
+    padding: 0.625rem 1rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--app-ink-muted);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  .data-table tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .data-table tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: var(--app-surface-muted);
+  }
+
+  /* A denser variant for the long reference tables (movements, waste,
+     alerts) where row count matters more than breathing room. It is
+     the same design — one step tighter — so the two densities still
+     read as one product. */
+  .data-table-dense thead th {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .data-table-dense tbody td {
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* A zebra variant for very long tables, where a hairline alone is
+     hard to track across a wide row. */
+  .data-table-zebra tbody tr:nth-child(even) {
+    background-color: color-mix(in oklch, var(--app-surface-muted) 45%, transparent);
+  }
+
+  /* The footer strip that reports "Showing X of Y" under a table. */
+  .table-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-top: 1px solid var(--app-line);
+    background-color: var(--app-surface-muted);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.75rem;
+    color: var(--app-ink-muted);
+  }
+
+
+  /* ---- Interactive rows in dense data tables ------------------- */
+  .row-interactive {
+    transition: background-color 120ms ease;
+  }
+  .row-interactive:hover {
+    background-color: var(--app-surface-muted);
+  }
+
+  /* ---- Toolbar -------------------------------------------------
+     A single "surface" for the filter bar above every table. */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* ---- Status pills --------------------------------------------
+     Hand-rolled status spans in the views are replaced with this
+     so every pill in the app has the same rhythm. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .pill-neutral {
+    background-color: var(--app-surface-sunken);
+    color: var(--app-ink-soft);
+    border-color: var(--app-line-strong);
+  }
+  .pill-brand {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700);
+    border-color: var(--color-brand-100);
+  }
+  /* The brand ramp's `-100` step stays light in dark mode (it is used as
+     light text on the deep brand panel), so the brand pill gets an explicit
+     border colour here rather than inheriting the light step. */
+  [data-theme="dark"] .pill-brand {
+    border-color: color-mix(in oklch, var(--color-brand-700) 38%, transparent);
+  }
+  .pill-success {
+    background-color: var(--color-success-50);
+    color: var(--color-success-700);
+    border-color: var(--color-success-100);
+  }
+  .pill-warning {
+    background-color: var(--color-warning-50);
+    color: var(--color-warning-700);
+    border-color: var(--color-warning-100);
+  }
+  .pill-danger {
+    background-color: var(--color-danger-50);
+    color: var(--color-danger-700);
+    border-color: var(--color-danger-100);
+  }
+  .pill-info {
+    background-color: var(--color-info-50);
+    color: var(--color-info-700);
+    border-color: var(--color-info-100);
+  }
+
+  /* ---- Buttons ------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      border-color 150ms ease,
+      transform 120ms ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-brand-700);
+    color: #fff;
+    box-shadow: var(--shadow-brand);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-brand-800);
+  }
+  .btn-primary:active:not(:disabled) {
+    background-color: var(--color-brand-900);
+  }
+
+  .btn-secondary {
+    background-color: var(--app-surface);
+    color: var(--app-ink);
+    border: 1px solid var(--app-line-strong);
+    box-shadow: var(--app-shadow-card);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--app-surface-muted);
+  }
+  .btn-secondary:active:not(:disabled) {
+    background-color: var(--app-surface-sunken);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--app-ink-soft);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--app-surface-muted);
+    color: var(--app-ink);
+  }
+  .btn-ghost:active:not(:disabled) {
+    background-color: var(--app-surface-sunken);
+  }
+
+  .btn-danger {
+    background-color: var(--color-danger-600);
+    color: #fff;
+    box-shadow: var(--shadow-raised);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger-700);
+  }
+
+  .btn-warning {
+    background-color: var(--color-warning-600);
+    color: #fff;
+    box-shadow: var(--shadow-raised);
+  }
+  .btn-warning:hover:not(:disabled) {
+    background-color: var(--color-warning-700);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* ---- Form controls ------------------------------------------- */
+  .control {
+    width: 100%;
+    border-radius: 0.625rem;
+    background-color: var(--app-surface);
+    color: var(--app-ink);
+    font-size: 0.875rem;
+    border: 1px solid var(--app-line-strong);
+    box-shadow: inset 0 1px 2px oklch(24.5% 0.021 258 / 0.04);
+    transition:
+      box-shadow 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .control::placeholder {
+    color: var(--app-ink-faint);
+  }
+
+  .control:hover:not(:disabled) {
+    border-color: var(--color-ink-faint);
+  }
+
+  .control:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow:
+      inset 0 0 0 2px var(--color-brand-600),
+      0 0 0 3px color-mix(in oklch, var(--color-brand-600) 22%, transparent);
+  }
+
+  .control:disabled {
+    cursor: not-allowed;
+    background-color: var(--app-surface-muted);
+    color: var(--app-ink-muted);
+  }
+
+  .control-invalid {
+    border-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--color-danger-500);
+  }
+
+  .control-invalid:focus {
+    box-shadow:
+      inset 0 0 0 2px var(--color-danger-600),
+      0 0 0 3px color-mix(in oklch, var(--color-danger-600) 22%, transparent);
+  }
+
+  /* A control with a trailing action (the password reveal, a clear
+     button). The slot is padded by the consumer; this class only
+     guarantees the control's own right padding leaves room for it. */
+  .control-trailing {
+    padding-right: 2.75rem;
+  }
+
+  /* The sign-in control: larger, softer, with a brand-tinted focus
+     ring that matches the button it sits above. */
+  .control-lg {
+    height: 3rem;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    padding-inline: 0.875rem;
+  }
+
+  .control-lg.control-trailing {
+    padding-right: 3rem;
+  }
+
+  /* A control that sits on the brand panel (dark teal) — the demo
+     account picker rows. */
+  .control-on-brand {
+    background-color: color-mix(in oklch, var(--color-brand-100) 14%, transparent);
+    border-color: color-mix(in oklch, var(--color-brand-200) 34%, transparent);
+    color: var(--color-brand-50);
+    box-shadow: none;
+  }
+
+  .control-on-brand::placeholder {
+    color: color-mix(in oklch, var(--color-brand-200) 70%, transparent);
+  }
+
+  .control-on-brand:hover:not(:disabled) {
+    border-color: color-mix(in oklch, var(--color-brand-200) 55%, transparent);
+  }
+
+  .control-on-brand:focus {
+    border-color: transparent;
+    box-shadow:
+      inset 0 0 0 2px var(--color-brand-300),
+      0 0 0 3px color-mix(in oklch, var(--color-brand-300) 26%, transparent);
+  }
+
+  /* ---- Navigation ----------------------------------------------- */
+  .nav-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--app-ink-soft);
+    position: relative;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .nav-link:hover {
+    background-color: var(--app-surface-muted);
+    color: var(--app-ink);
+  }
+
+  .nav-link-active {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-800);
+    font-weight: 600;
+  }
+
+  .nav-link-active:hover {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-900);
+  }
+
+  [data-theme="dark"] .nav-link-active {
+    background-color: color-mix(in oklch, var(--color-brand-700) 26%, transparent);
+    color: var(--color-brand-200);
+  }
+
+  [data-theme="dark"] .nav-link-active:hover {
+    background-color: color-mix(in oklch, var(--color-brand-700) 34%, transparent);
+    color: var(--color-brand-100);
+  }
+
+  /* The active marker rail — a small, quiet signal of "you are here". */
+  .nav-link-active::before {
+    content: "";
+    position: absolute;
+    left: -0.625rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand-600);
+  }
+
+  /* A nav link inside a collapsed rail: the label is hidden and the
+     icon becomes the whole target, so the hit area grows to fill the
+     rail rather than leaving a 28px dot in a 64px column. */
+  .nav-link-collapsed {
+    justify-content: center;
+    padding-inline: 0;
+    gap: 0;
+  }
+
+  .nav-link-collapsed::before {
+    left: -0.75rem;
+  }
+
+  /* The section heading inside the sidebar. It shrinks to a rule when
+     the rail is collapsed, so the groups still separate visually. */
+  .nav-section-label {
+    padding: 0 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--app-ink-faint);
+    white-space: nowrap;
+  }
+
+  .nav-section-rule {
+    height: 1px;
+    background-color: var(--app-line);
+  }
+
+
+  /* ---- Icon chips ----------------------------------------------- */
+  .icon-chip {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700);
+  }
+
+  [data-theme="dark"] .icon-chip {
+    background-color: color-mix(in oklch, var(--color-brand-700) 24%, transparent);
+    color: var(--color-brand-200);
+  }
+
+  /* ---- Stat tiles ----------------------------------------------- */
+  .stat-tile {
+    display: block;
+    height: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-card);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-line);
+    box-shadow: var(--app-shadow-card);
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .stat-tile:hover {
+    box-shadow: var(--app-shadow-raised);
+    border-color: var(--app-line-strong);
+    transform: translateY(-1px);
+  }
+
+  /* The refined variant used on the dashboard's KPI strip. It carries
+     a leading accent edge whose colour is driven by a custom property,
+     so one class serves every tone. The edge is the only coloured
+     element: the number stays in ink so a row of tiles reads as
+     figures first and status second. */
+  .kpi-tile {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    padding: 1.125rem 1.25rem;
+    border-radius: var(--radius-card);
+    background-color: var(--app-surface);
+    border: 1px solid var(--app-line);
+    box-shadow: var(--app-shadow-elev-1);
+    transition:
+      box-shadow var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .kpi-tile::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background-color: var(--kpi-accent, var(--color-brand-500));
+    opacity: 0.9;
+  }
+
+  .kpi-tile:hover {
+    box-shadow: var(--app-shadow-elev-2);
+    border-color: var(--app-line-strong);
+    transform: translateY(-1px);
+  }
+
+  .kpi-tile:hover::before {
+    opacity: 1;
+  }
+
+  /* A clickable tile gets a quiet affordance so it does not look
+     like static data. The chevron is drawn by the consumer, not here. */
+  .kpi-tile-action {
+    cursor: pointer;
+  }
+
+  /* ---- Meters / progress bars ----------------------------------- */
+  .meter {
+    height: 0.375rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--app-surface-sunken);
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .meter-danger {
+    background-color: var(--color-danger-500);
+  }
+  .meter-warning {
+    background-color: var(--color-warning-500);
+  }
+  .meter-success {
+    background-color: var(--color-success-500);
+  }
+  .meter-brand {
+    background-color: var(--color-brand-500);
+  }
+
+  /* ---- Skeleton shimmer for loading states ---------------------- */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--app-surface-sunken);
+    border-radius: 0.375rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--app-skeleton-sheen) 60%,
+      transparent
+    );
+    animation: skeleton-sweep 1.6s infinite;
+  }
+
+  @keyframes skeleton-sweep {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* ---- Entrances ------------------------------------------------
+     A single, quiet entrance. Deliberately short: the app is a
+     tool used at speed, not a marketing page. */
+  .enter-rise {
+    animation: enter-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes enter-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .enter-fade {
+    animation: enter-fade 220ms ease both;
+  }
+
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* A softer entrance for large surfaces (the login panel, the shell
+     on first paint). It moves a little further and slightly fades,
+     which reads as "arriving" rather than "popping". */
+  .enter-panel {
+    animation: enter-panel 460ms var(--ease-out) both;
+  }
+
+  @keyframes enter-panel {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.995);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* A staggered entrance for a list of items. The delay is applied
+     inline by the consumer via `style={{ animationDelay }}`; the cap
+     keeps a long list from feeling sluggish. */
+  .enter-stagger {
+    animation: enter-rise 380ms var(--ease-out) both;
+    animation-delay: var(--stagger-delay, 0ms);
+  }
+
+  /* A popover / menu entrance: a short scale-and-fade from the top
+     edge, which is where the menu is anchored. */
+  .enter-pop {
+    transform-origin: top right;
+    animation: enter-pop 160ms var(--ease-out) both;
+  }
+
+  @keyframes enter-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* A drawer's entrance: slides in from the inline-start edge. */
+  .enter-drawer {
+    animation: enter-drawer 240ms var(--ease-out) both;
+  }
+
+  @keyframes enter-drawer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* ---- Dialog --------------------------------------------------- */
+  .dialog-panel {
+    position: relative;
+    display: flex;
+    max-height: 92dvh;
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--app-surface);
+    box-shadow: var(--app-shadow-pop);
+  }
+
+  .dialog-scrim {
+    position: absolute;
+    inset: 0;
+    background-color: var(--app-scrim);
+    backdrop-filter: blur(2px);
+  }
+
+  /* ---- Sidebar -------------------------------------------------- */
+  .sidebar-surface {
+    background-color: var(--app-sidebar-bg);
+    border-right: 1px solid var(--app-line);
+  }
+
+  /* ---- Header --------------------------------------------------- */
+  .header-surface {
+    background-color: var(--app-header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--app-line);
+  }
+
+  /* The refined brand panel used by the sign-in screen. It is a single
+     deep teal field with one soft light source in the top corner and
+     a very fine grid — the grid gives the large flat area a sense of
+     scale and craft without adding decoration for its own sake.
+
+     NOTE: this lives in @layer components, NOT @layer utilities. Tailwind
+     v4 treats the utilities layer as the layer it GENERATES its own
+     utilities into, and a hand-written class placed there is silently
+     dropped unless its name happens to collide with a built-in utility
+     (which is why `.brand-wash` and `.text-balance` survived and this
+     one did not). Anything the application defines belongs in
+     @layer components. */
+  .brand-panel {
+    background-color: var(--color-brand-900);
+    background-image:
+      radial-gradient(
+        100% 70% at 12% 8%,
+        color-mix(in oklch, var(--color-brand-600) 55%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        80% 60% at 92% 96%,
+        color-mix(in oklch, var(--color-brand-950) 70%, transparent),
+        transparent 60%
+      );
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* The fine grid overlay. Kept extremely low contrast — it should be
+     felt rather than seen. */
+  .brand-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, color-mix(in oklch, var(--color-brand-200) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--color-brand-200) 7%, transparent) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: radial-gradient(120% 100% at 20% 10%, black, transparent 78%);
+  }
+
+  /* The content column of a page. One definition so every screen
+     shares the same measure and the same gutters. */
+  .page-shell {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar on horizontal chip/filter rails while keeping scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Gradient hairline used to separate the sticky header from content */
+  .hairline-fade {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  /* Subtle brand wash used behind hero surfaces (login, empty states) */
+  .brand-wash {
+    background-image: radial-gradient(
+        120% 90% at 8% 0%,
+        color-mix(in oklch, var(--color-brand-400) 22%, transparent),
+        transparent 58%
+      ),
+      radial-gradient(
+        90% 80% at 100% 100%,
+        color-mix(in oklch, var(--color-brand-700) 42%, transparent),
+        transparent 62%
+      );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
